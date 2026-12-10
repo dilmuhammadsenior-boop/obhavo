@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="uz" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090D16">
+  <title>Ob-havo</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <main class="app-shell">
+    <nav class="topbar" aria-label="Asosiy navigatsiya">
+      <a class="brand" href="#" aria-label="Ob-havo bosh sahifasi">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 32 32"><circle cx="20" cy="12" r="7"/><path d="M7 20.5h15.5a5.5 5.5 0 0 0 0-11 8 8 0 0 0-15.1 3A4 4 0 0 0 7 20.5Z"/></svg>
+        </span>
+        <span>Ob-havo</span>
+      </a>
+
+      <form class="search" id="searchForm" role="search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4 4"/></svg>
+        <label class="sr-only" for="cityInput">Shaharni qidiring</label>
+        <input id="cityInput" type="search" placeholder="Shaharni qidiring" autocomplete="off">
+        <button class="locate-button" id="locateButton" type="button" title="Aniq joylashuv">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s6-5.2 6-11a6 6 0 1 0-12 0c0 5.8 6 11 6 11Z"/><circle cx="12" cy="10" r="2"/></svg>
+          <span>Aniq joylashuv</span>
+        </button>
+      </form>
+
+      <div class="top-actions">
+        <div class="unit-switch" aria-label="Harorat birligi">
+          <button id="celsiusButton" class="active" type="button" aria-pressed="true">°C</button>
+          <button id="fahrenheitButton" type="button" aria-pressed="false">°F</button>
+        </div>
+        <div class="theme-switch" id="themeSwitch" role="group" aria-label="Mavzu">
+          <button id="lightThemeButton" type="button" aria-pressed="false">Kunduz</button>
+          <button id="darkThemeButton" class="active" type="button" aria-pressed="true">Tun</button>
+        </div>
+      </div>
+    </nav>
+
+    <section class="primary-grid" aria-label="Hozirgi ob-havo">
+      <article class="card current-card">
+        <header class="current-header">
+          <div>
+            <p class="eyebrow">Hozirgi ob-havo</p>
+            <h1 id="cityName">Buvayda tumani</h1>
+            <p class="date-line" id="dateLine">Dushanba, 16:24</p>
+          </div>
+          <span class="condition-chip" id="conditionChip">Bulutli</span>
+        </header>
+
+        <div class="hero-weather">
+          <div id="weatherIcon" class="weather-icon" aria-hidden="true"></div>
+          <div class="temperature" id="temperature">6°</div>
+        </div>
+
+        <div class="metrics-grid">
+          <div class="metric"><span>His qilinishi</span><strong id="feelsLike">4°</strong></div>
+          <div class="metric"><span>Namlik</span><strong id="humidity">68%</strong></div>
+          <div class="metric"><span>Shamol</span><strong id="wind">2 km/h</strong></div>
+          <div class="metric"><span>Yog'ingarchilik</span><strong id="precipitation">10%</strong></div>
+        </div>
+      </article>
+
+      <article class="card chart-card">
+        <header class="chart-header">
+          <div class="chart-tabs" role="tablist" aria-label="Grafik ko‘rsatkichlari">
+            <button class="active" type="button" role="tab" aria-selected="true" data-chart="temperature">Harorat</button>
+            <button type="button" role="tab" aria-selected="false" data-chart="precipitation">Yog'ingarchilik</button>
+            <button type="button" role="tab" aria-selected="false" data-chart="wind">Shamol</button>
+          </div>
+        </header>
+        <div class="chart-wrap">
+          <svg id="trendChart" class="trend-chart" role="img" aria-label="Ob-havo soatlik grafigi"></svg>
+          <div id="chartTooltip" class="chart-tooltip" role="status" hidden></div>
+        </div>
+      </article>
+    </section>
+
+    <section class="secondary-grid">
+      <article class="card forecast-card">
+        <header class="section-header">
+          <div><p class="eyebrow">Oldingi prognoz</p><h2>Kunlik ob-havo</h2></div>
+        </header>
+        <div id="forecastStrip" class="forecast-strip"></div>
+      </article>
+
+      <article class="card indices-card">
+        <header class="section-header">
+          <div><p class="eyebrow">10 kunlik</p><h2>Faollik ko'rsatkichlari</h2></div>
+        </header>
+        <div id="indicesGrid" class="indices-grid"></div>
+      </article>
+    </section>
+
+    <footer class="footer">
+      <span>Ob-havo ma'lumotlari</span>
+      <span id="dataSource">Demo ma'lumotlar</span>
+    </footer>
+  </main>
+
+  <div id="loadingOverlay" class="loading-overlay" hidden><span></span></div>
+  <div id="notification" class="notification" role="status" hidden></div>
+</body>
+</html>
